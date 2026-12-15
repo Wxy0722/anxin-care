@@ -8,18 +8,18 @@
 <nav class="tabs" aria-label="功能页面"><button id="helpTab" aria-selected="true" aria-controls="help" type="button">公众求助</button><button id="careTab" aria-selected="false" aria-controls="care" type="button">照护协作介绍</button></nav>
 <section id="help">
 <div class="hero"><div class="portrait" aria-hidden="true">👴🏻</div><div class="eyebrow">长者安全守护 · <span id="cardId">AX-001</span></div><h1 id="personName">张建国</h1><div class="muted" id="personAge">78岁 · 虚构人物</div><p class="statement" id="message">您好，我可能需要您的帮助</p><div class="muted">请先确认周围安全，再协助联系家属</div></div>
-<article class="card"><h2>☎️ 快速联系</h2><a id="family" class="btn disabled" aria-disabled="true">联系家属（演示未启用）</a><a id="community" class="btn disabled" aria-disabled="true">联系社区（演示未启用）</a><button id="simulate" class="btn outline" type="button">模拟联系流程</button><p id="phoneHint" class="fine">目前是虚构资料，尚未配置电话号码，不会拨打真实电话。</p></article>
+<article class="card"><h2>☎️ 快速联系</h2><a id="family" class="btn solid" href="tel:13524857595">☎ 联系家属</a><a id="community" class="btn disabled" aria-disabled="true">联系社区（演示未启用）</a><button id="simulate" class="btn outline" type="button" hidden>模拟联系流程</button><p id="phoneHint" class="fine">点击联系家属将打开手机拨号界面，是否拨出由您确认。</p></article>
 <article class="card"><h2>💚 照护沟通提示</h2><div id="tips"></div></article>
 <article class="card"><h2>🧭 如何帮助我</h2><div class="step"><span class="num">1</span><span>温和询问老人是否需要帮助，并确认周围环境安全。</span></div><div class="step"><span class="num">2</span><span>尝试联系家属；无法联系时，按约定联系社区工作人员。</span></div><div class="step"><span class="num">3</span><span>如老人受伤、意识不清或面临其他危险，及时联系当地急救或报警部门。</span></div><div class="warn">⚠ 中国大陆紧急医疗救助：120；报警求助：110。请勿强行带走老人。本网页不能代替急救服务。</div></article>
 <div class="privacy">🔒 为保护隐私，公开页面不展示家庭住址、身份证号码、详细病史或其他敏感信息。</div>
 </section>
 <section id="care" hidden><article class="card"><h2>🤝 家庭 × 社区 × 养老机构</h2><p>安心牌面向老年人日常外出、走失求助及社区照护协作。老人只需佩戴，帮助者通过NFC或二维码打开此页面。</p><div class="grid"><div class="mini"><strong>👨‍👩‍👧 家属</strong><span class="fine">确认紧急联系方式</span></div><div class="mini"><strong>🏠 社区</strong><span class="fine">按约定提供协助</span></div><div class="mini"><strong>👩‍⚕️ 照护人员</strong><span class="fine">提供必要沟通提示</span></div><div class="mini"><strong>🪪 老人</strong><span class="fine">佩戴即可，无需操作</span></div></div></article><article class="card"><h2>🔁 服务响应流程</h2><p>发现老人需要帮助 → 扫码或NFC识别 → 联系家属/社区 → 现场协助 → 家属更新信息。</p><div class="privacy">此页面是课程展示原型，不具备后台登录、健康档案保存、权限验证或定位功能。请勿上传真实的敏感个人信息。</div></article></section>
-<button id="zoom" class="btn outline" type="button" style="margin-top:16px">A+ 放大文字</button><footer>安心牌 · 让每一份帮助及时发生<br>课程产品原型 · 资料均为虚构示例</footer>
+<button id="zoom" class="btn outline" type="button" style="margin-top:16px">A+ 放大文字</button><footer>安心牌 · 让每一份帮助及时发生<br>课程产品原型 · 老人身份资料为虚构示例</footer>
 </main>
 <script>
 /* 只使用虚构数据，或经过本人/合法授权的公开求助信息。
    静态网站中的任何文字及号码都可以被所有访客读取。 */
-const PROFILE={id:"AX-001",name:"张建国",age:"78岁",message:"您好，我可能需要您的帮助",familyPhone:"",communityPhone:"",tips:["请缓慢、清楚地与我交流。","我行走时可能需要陪同。","请陪我在安全的地方等候家属。"]};
+const PROFILE={id:"AX-001",name:"张建国",age:"78岁",message:"您好，我可能需要您的帮助",familyPhone:"13524857595",communityPhone:"",tips:["请缓慢、清楚地与我交流。","我行走时可能需要陪同。","请陪我在安全的地方等候家属。"]};
 const el=id=>document.getElementById(id);
 el("cardId").textContent=PROFILE.id;el("personName").textContent=PROFILE.name;el("personAge").textContent=PROFILE.age+" · 虚构演示人物";el("message").textContent=PROFILE.message;
 PROFILE.tips.forEach(v=>{const d=document.createElement("div");d.className="row tip";const c=document.createElement("span");c.className="check";c.textContent="✓";const t=document.createElement("span");t.textContent=v;d.append(c,t);el("tips").append(d)});
