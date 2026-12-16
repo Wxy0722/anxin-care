@@ -101,6 +101,104 @@ html[data-wide] .step{gap:9px}
 .emergency .btn svg{width:1.06em;height:1.06em;flex:none}
 .emergency .btn strong{font-size:1.22em;letter-spacing:.025em;line-height:1.2;white-space:nowrap}
 .emergency .btn:active{filter:brightness(.88)}
+/* The demo uses the same font scale and primary colour as the help page. */
+#care{--pine:#16543f;--leaf:#216b50;--muted:#49685c;--line:#dbeae1;line-height:1.5}
+#care :where(button,select,input,div,span){min-width:0}
+#care button{font-weight:700;min-height:44px;touch-action:manipulation;line-height:1.36}
+#care button:active{filter:brightness(.94)}
+#care :is(input,select,summary):focus-visible{outline:3px solid #d48e15;outline-offset:2px}
+#care h2{margin:0;font-size:1.18rem;color:#173f31}
+#care p{margin:0}
+.careHero{position:relative;overflow:hidden;border-radius:20px 20px 0 0;background:linear-gradient(118deg,#164936,#236852 72%,#39816a);color:white}
+.careWho{position:relative;margin-right:30%;padding:17px 0 17px 20px;font-size:.82rem;color:#dcf6e8}
+.careWho h1{margin:6px 0;color:white;font-size:1.58rem;line-height:1.3}
+.careWho small{font-size:.95rem;font-weight:550;white-space:nowrap}
+.hills{position:absolute;right:0;bottom:0;width:42%;max-height:100%}
+.roleWrap{padding:13px 14px;background:white;border:1px solid var(--line);border-top:0;border-radius:0 0 20px 20px}
+.roleSwitch{display:grid;grid-template-columns:1fr 1fr 1.32fr;background:#edf4ef;border-radius:14px;padding:4px;gap:4px}
+.roleSwitch button{border:none;color:#335b49;background:none;padding:6px 2px;border-radius:11px;font-size:.94rem}
+.roleSwitch [aria-pressed=true],#care .careAction{background:var(--leaf);color:white;box-shadow:0 2px 4px #114d3220}
+#care #roleHint{margin:10px 2px 0;font-size:.86rem;color:var(--muted)}
+.sectionTop,.dlgFoot,.orderHead,.orderOps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}
+.sectionTop{margin-bottom:14px}
+#care .careAction,.dlgFoot button,.orderOps button,#resetCare{font-size:.91rem;border-radius:11px;padding:9px 13px;border:1px solid transparent}
+#care #addHealth{padding-inline:10px}
+.demoTag,#taskCount,.stage{border-radius:9px;background:#e7f3ec;color:var(--pine);font-weight:700;font-size:.82rem;padding:5px 9px}
+#serviceGrid,.metrics{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+#care .tile{--ink:#23674f;--soft:#ecf6ee;color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:15px}
+#care .sky{--ink:#1a5787;--soft:#ecf4fe}
+#care .coral{--ink:#a33c46;--soft:#fff0ef}
+#care .gold{--ink:#845013;--soft:#fff4df}
+#care .violet{--ink:#625493;--soft:#f2effc}
+#care .cyan{--ink:#136975;--soft:#e6f6f7}
+#serviceGrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:.91rem;padding:15px 1px;min-height:88px}
+#serviceGrid svg{width:1.78rem;height:1.78rem}
+#serviceGrid .tile:hover{border-color:currentColor}
+.metrics .tile{padding:12px}
+.metricTop,.metricVal{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.92rem;font-weight:700}
+.metricTop svg{width:1.2rem;height:1.2rem}
+.metricVal{align-items:baseline;line-height:1.28;margin:6px 0 4px;gap:2px 6px}
+.metricVal b{font-size:1.4rem;letter-spacing:-.025em;color:#153c31;font-variant-numeric:tabular-nums}
+.metricVal small,.metricTime{font-size:.77rem;font-weight:500}
+.metricTime,.subtle,#demoFoot{color:var(--muted)}
+#history{margin:10px 0 -6px}
+#history summary{cursor:pointer;color:var(--leaf);font-size:.92rem;padding:10px 0;font-weight:700}
+.historyLine,.orderCard,.taskRow{border-top:1px solid var(--line);padding:13px 0}
+.historyLine{font-size:.93rem}
+.subtle,#demoFoot{font-size:.86rem}
+#orders .orderCard:first-child{border-top:none;padding-top:0}
+.orderCard:last-child,.taskRow:last-child{padding-bottom:0}
+.orderCard .subtle{margin:7px 0}
+.orderOps{justify-content:flex-start;margin-top:10px}
+.orderOps button,.dlgFoot button,#resetCare{color:var(--pine);background:#fff;border:1px solid #8cb09f}
+.stage.s0{color:#814704;background:#fff1d8}
+.stage.s1{color:#155085;background:#e8f2ff}
+.stage.s3{color:#515854;background:#f0f1f0}
+#orderPanel:focus{outline:2px solid #72a48a;outline-offset:2px}
+#taskBar{display:block;width:100%;height:9px;border:none;background:#e4eee7;accent-color:#227851;border-radius:9px;overflow:hidden;margin:0 0 12px;appearance:none}
+#taskBar::-webkit-progress-bar{background:#e4eee7}
+#taskBar::-webkit-progress-value{background:#227851;border-radius:9px}
+.taskRow{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:55px}
+.taskRow input{margin:0;accent-color:var(--leaf);width:1.36rem;height:1.36rem;flex:none;cursor:pointer}
+.taskRow time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.91rem}
+.taskRow span{flex:1}
+.taskRow input:checked~span{color:#537164;text-decoration:line-through}
+#demoFoot{padding:18px 10px 6px;text-align:center}
+#resetCare{margin-top:12px}
+#careTip{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:5;text-align:center;width:max-content;max-width:min(91%,465px);padding:12px 18px;border-radius:15px;color:white;background:#103f31;box-shadow:0 5px 20px #09291e36;pointer-events:none;font-size:.94rem}
+#careDialog{border:0;color:#183f30;background:#fff;padding:20px;width:min(94%,450px);border-radius:21px;max-height:86vh;max-height:86dvh;overflow:auto;overscroll-behavior:contain}
+#careDialog::backdrop{background:#0a251e8f}
+body:has(#careDialog[open]){overflow:hidden}
+#dlgClose{color:var(--pine);background:#ecf5ef;border:none;width:44px;border-radius:50%;font-size:26px}
+#careDialog .sectionTop{flex-wrap:nowrap}
+#careDialog label{display:block;font-weight:700;margin-top:14px;font-size:.96rem}
+#careDialog :is(input,select){display:block;color:#153e2c;width:100%;max-width:100%;border-radius:11px;border:1px solid #7ea191;background:#fff;font:inherit;font-weight:500;font-size:max(16px,1rem);padding:9px;margin-top:6px;min-height:48px}
+#careDialog .note{background:#edf6ef;padding:13px;border-radius:13px;font-size:.92rem}
+#careDialog .subtle{margin-top:9px}
+#careDialog #careError{margin-top:12px;color:#9c222e}
+.dlgFoot{margin-top:20px}
+.dlgFoot #submitCare{flex:1}
+#care .dlgFoot button{min-height:50px}
+@media(max-width:370px){
+  #serviceGrid,.metrics{gap:7px}
+  #serviceGrid button{font-size:.85rem}
+  .metrics .tile{padding:9px}
+  .metricVal b{font-size:1.21rem}
+}
+@media(max-width:425px){
+  #serviceGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,4.55rem),1fr))}
+}
+html[data-wide] :is(.metrics,#serviceGrid){grid-template-columns:1fr}
+html[data-wide] #serviceGrid button{flex-direction:row;min-height:64px}
+html[data-wide] .roleSwitch{grid-template-columns:1fr}
+html[data-wide] .taskRow{flex-wrap:wrap}
+html[data-wide] .taskRow span{min-width:100%;flex-basis:100%}
+html[data-wide] .careWho{margin-right:0;padding:15px}
+html[data-wide] .hills{opacity:.18}
+html[data-wide] .dlgFoot{flex-direction:column;align-items:stretch}
+.emptyOrders{background:#f1f7f2;border-radius:14px;padding:16px}
+#care .emptyOrders p{margin:8px 0 15px;font-size:.92rem}
 </style></head>
 <body><main>
 <header class="bar"><div class="brand"><span class="mark">♥</span>安心牌 <span style="font-size:11px;color:#6e967c">ANXIN CARE</span></div><span class="pill">课程演示</span></header>
@@ -123,7 +221,7 @@ html[data-wide] .step{gap:9px}
   </div>
   <span id="fontNotice" class="srOnly" role="status" aria-atomic="true"></span>
 </div>
-<nav class="tabs" aria-label="功能页面"><button id="helpTab" aria-selected="true" aria-controls="help" type="button">公众求助</button><button id="careTab" aria-selected="false" aria-controls="care" type="button">照护协作介绍</button></nav>
+<nav class="tabs" aria-label="功能页面"><button id="helpTab" aria-selected="true" aria-controls="help" type="button">公众求助</button><button id="careTab" aria-selected="false" aria-controls="care" type="button">智慧养老服务</button></nav>
 <section id="help">
 <div class="hero"><div class="portrait" aria-hidden="true">👴🏻</div><div class="eyebrow">长者安全守护 · <span id="cardId">AX-001</span></div><h1 id="personName">张建国</h1><div class="muted" id="personAge">78岁 · 虚构人物</div><p class="statement" id="message">您好，我可能需要您的帮助</p><div class="muted">请先确认周围安全，再协助联系家属</div></div>
 <article class="card" id="contact"><h2>☎️ 快速联系</h2><a id="family" class="btn solid" href="tel:13524857595">☎ 联系家属</a><a id="community" class="btn disabled" aria-disabled="true">联系社区（演示未启用）</a><button id="simulate" class="btn outline" type="button" hidden>模拟联系流程</button><p id="phoneHint" class="fine">点击联系家属将打开手机拨号界面，是否拨出由您确认。</p></article>
@@ -169,7 +267,67 @@ html[data-wide] .step{gap:9px}
 <article class="card"><h2>🧭 如何帮助我</h2><div class="step"><span class="num">1</span><span>温和询问老人是否需要帮助，并确认周围环境安全。</span></div><div class="step"><span class="num">2</span><span>尝试联系家属；无法联系时，按约定联系社区工作人员。</span></div><div class="step"><span class="num">3</span><span>如老人受伤、意识不清或面临其他危险，及时联系当地急救或报警部门。</span></div><div class="warn">⚠ 中国大陆紧急医疗救助：120；报警求助：110。请勿强行带走老人。本网页不能代替急救服务。</div></article>
 <div class="privacy">🔒 为保护隐私，公开页面不展示家庭住址、身份证号码、详细病史或其他敏感信息。</div>
 </section>
-<section id="care" hidden><article class="card"><h2>🤝 家庭 × 社区 × 养老机构</h2><p>安心牌面向老年人日常外出、走失求助及社区照护协作。老人只需佩戴，帮助者通过NFC或二维码打开此页面。</p><div class="grid"><div class="mini"><strong>👨‍👩‍👧 家属</strong><span class="fine">确认紧急联系方式</span></div><div class="mini"><strong>🏠 社区</strong><span class="fine">按约定提供协助</span></div><div class="mini"><strong>👩‍⚕️ 照护人员</strong><span class="fine">提供必要沟通提示</span></div><div class="mini"><strong>🪪 老人</strong><span class="fine">佩戴即可，无需操作</span></div></div></article><article class="card"><h2>🔁 服务响应流程</h2><p>发现老人需要帮助 → 扫码或NFC识别 → 联系家属/社区 → 现场协助 → 家属更新信息。</p><div class="privacy">经同意，帮助者可把手机的单次位置分享给家属。名牌本身没有定位功能，家属无法远程追踪老人。社区协助仅作流程展示。</div></article></section>
+<section id="care" hidden aria-label="智慧养老服务">
+  <div class="careHero">
+    <svg class="hills" viewBox="0 0 190 128" aria-hidden="true">
+      <circle cx="129" cy="38" r="25" fill="#ffda89"/>
+      <path d="M50 60Q91 22 126 57T212 35V128H25Z" fill="#5ca58b"/>
+      <path d="M41 85Q105 26 198 83V128H11Z" fill="#94c7a4"/>
+      <path d="M0 128Q88 46 198 112V128" fill="#daebba"/>
+      <path d="M56 128Q126 91 110 82Q108 80 99 79Q133 77 127 92L90 128" fill="#fff2c6"/>
+      <g fill="#2f795c"><ellipse cx="155" cy="60" rx="15" ry="32"/><ellipse cx="180" cy="72" rx="12" ry="27"/></g>
+      <path d="M155 57v48m0-27-9-9m9 16 8-9m17-5v40m0-22-7-8" stroke="#164e40" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M61 23q6 0 9 6 1-6 9-7m-34 17q5 0 7 4 1-4 7-5" fill="none" stroke="#effeea" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <div class="careWho"><div id="careDate"></div>
+    <h1><span id="careName"></span> <small id="careAge"></small></h1>
+    <div>虚构档案 · <span id="careId"></span></div></div>
+  </div>
+  <div class="roleWrap">
+    <div class="roleSwitch" role="group" aria-label="切换演示角色">
+      <button type="button" data-role="0" aria-pressed="true">家属</button>
+      <button type="button" data-role="1" aria-pressed="false">社区</button>
+      <button type="button" data-role="2" aria-pressed="false">照护人员</button>
+    </div>
+    <p id="roleHint"></p>
+  </div>
+  <div id="carePanels">
+    <section class="card" id="healthPanel">
+      <div class="sectionTop"><h2>健康记录</h2><button class="careAction" type="button" id="addHealth">＋ 录入数据</button></div>
+      <div class="metrics" id="careValues"></div>
+      <details id="history"><summary>查看记录明细</summary><div id="healthHistory"></div></details>
+    </section>
+    <section class="card" id="servicePanel">
+      <div class="sectionTop"><h2>社区养老服务</h2><span class="demoTag">模拟预约</span></div>
+      <div id="serviceGrid"></div>
+    </section>
+    <section class="card" id="orderPanel" tabindex="-1">
+      <div class="sectionTop"><h2 id="orderTitle">我的预约</h2><span class="demoTag" id="orderCount"></span></div>
+      <div id="orders"></div>
+    </section>
+    <section class="card" id="taskPanel">
+      <div class="sectionTop"><h2>今日照护计划</h2><span id="taskCount"></span></div>
+      <progress id="taskBar" max="5" value="0" aria-label="今日照护完成进度"></progress>
+      <div id="checkList"></div>
+    </section>
+  </div>
+  <div id="demoFoot">
+    <p>仅用于课堂演示，请勿填写真实健康信息。记录仅在当前标签页内使用，次日重置。预约不会通知机构或产生费用。</p>
+    <button id="resetCare" type="button">重置演示数据</button>
+  </div>
+  <div id="careTip" role="status" aria-live="polite" hidden></div>
+  <dialog id="careDialog" aria-labelledby="dlgTitle">
+    <div class="sectionTop"><h2 id="dlgTitle"></h2><button id="dlgClose" type="button" aria-label="关闭窗口">×</button></div>
+    <form id="careForm" autocomplete="off">
+      <div id="dlgFields"></div>
+      <p id="careError" role="alert" hidden></p>
+      <div class="dlgFoot">
+        <button type="button" id="cancelCare">取消</button>
+        <button type="submit" class="careAction" id="submitCare">保存</button>
+      </div>
+    </form>
+  </dialog>
+</section>
 <section class="card emergency" aria-labelledby="emergencyTitle">
   <h2 id="emergencyTitle">紧急求助 <span>中国大陆</span></h2>
   <p id="emergencyHint">仅在紧急情况下拨打，课堂演示请勿试拨。</p>
@@ -397,5 +555,236 @@ function resizePreview() {
   window.addEventListener('pageshow', event => { if (event.persisted) reset(); });
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)valid();});
   reset();
+})();
+</script>
+<script>
+// All actions below are a classroom simulation in the current tab.
+(() => {
+  const $ = id => document.getElementById(id);
+  const host = $('care');
+  const names = ['家属','社区','照护人员'];
+  const hints = ['记录健康数据、预约服务，或为今日计划打卡。','受理家属提交的预约，安排照护人员跟进。','查看社区分派的任务，记录照护情况并确认完成。'];
+  const iconPaths = [
+    'M3 12h4l2-7 4 14 2-7h6 M3 8a9.8 9.8 0 0 1 18 0 M3 16a10 10 0 0 0 18 0',
+    'M20 5c-2-2-6-2-8 1C8 1 2 4 2 9c0 4 6 9 10 12 4-3 10-8 10-12 0-2-1-3-2-4M5 12h4l2-3 2 6 2-3h4',
+    'M12 2Q4 11 4 15a8 7 0 0 0 16 0Q20 11 12 2ZM8 15q0 2 2 3',
+    'M13 5a2 2 0 1 0 0-4 2 2 0 1 0 0 4M6 12l1-3 5-2 3 4 4 1 M12 7l-2 7 5 3 1 5M9 16l-2 5-4 1',
+    'M3 13h18q-1 7-9 7t-9-7ZM8 21h8M7 10Q5 8 7 6M12 9Q10 7 12 4M17 10q-2-2 0-4',
+    'M3 10l9-8 9 8v10H3ZM12 17c-7-4-2-9 0-5 2-4 7 1 0 5Z',
+    'M3 7h18v14H3ZM8 7V3h8v4M12 11v6M9 14h6',
+    'M15 3l-5 10M6 11l8 4-2 6H2ZM8 17l-2 4M19 4v6m-3-3h6M18 14v4m-2-2h4',
+    'M3 12a9 8 0 1 1 5 7L3 21l1-5Z M12 16c-8-5-3-10 0-6 3-4 8 1 0 6Z',
+    'M3 11l3-7h12l3 7v8H3ZM3 11h18M6 15h2m8 0h2M5 19v2m14-2v2'
+  ];
+  const icon = i=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+iconPaths[i]+'"/></svg>';
+  const metrics = [
+    ['血压','mmHg','sky',[128,82]],['心率','次/分','coral',[76]],
+    ['血糖','mmol/L','gold',[5.8]],['步数','步','',[3256]]
+  ];
+  const services = [
+    ['助餐服务','gold','为有用餐需求的长者配送一份午餐或晚餐。','15 元 / 餐',['11:00–12:00','17:00–18:00']],
+    ['上门照护','','为居家长者提供洗漱、穿衣等日常生活协助。','40 元 / 小时',['09:00–10:00','14:00–15:00']],
+    ['陪诊服务','sky','为需要陪同就医的长者提供院内引导、取号和陪诊。','80 元 / 次',['08:00–10:00','13:00–15:00']],
+    ['家政服务','cyan','为起居不便的长者打扫常用房间、整理生活用品。','35 元 / 小时',['09:00–10:00','15:00–16:00']],
+    ['精神慰藉','coral','为希望有人陪伴的长者提供上门探访、聊天与倾听。','公益服务',['10:00–11:00','14:00–15:00']],
+    ['助行服务','violet','陪同行动不便的长者在社区内散步、购物或办事。','20 元 / 次',['09:00–10:00','15:00–16:00']]
+  ];
+  const plan = [['07:30','吃早餐'],['08:00','按医嘱服药'],['09:00','测量血压'],['11:30','吃午餐'],['15:00','户外活动'],['19:00','按医嘱服药']];
+  const phases = ['待社区受理','待照护人员完成','已完成','已取消'];
+  const pad = n=>String(n).padStart(2,'0');
+  const day = (offset=0)=>{
+    const d=new Date(); d.setDate(d.getDate()+offset);
+    return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  };
+  const clock = ()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+  const dayName = d=>d===day()?'今天':d===day(1)?'明天':d.slice(5).replace('-','月')+'日';
+  const initial = ()=>({
+    date:day(), checks:plan.map((_,i)=>i<2),
+    records:metrics.map((m,i)=>({i,v:m[3],time:'示例',role:0})),orders:[]
+  });
+  const key='anxin.careDemo.v1';
+  const validValues=(i,v)=>Array.isArray(v)&&v.length===(i===0?2:1)&&v.every(n=>Number.isFinite(n)&&n>=(i===3?0:i===2?0.1:1)&&n<=(i===3?999999:999)&&(i===2?Number.isInteger(n*10):Number.isInteger(n)))&&(i!==0||v[0]>v[1]);
+  function restore(){
+    try{
+      const s=JSON.parse(sessionStorage.getItem(key));
+      if(s&&s.date===day()&&Array.isArray(s.checks)&&s.checks.length===plan.length&&s.checks.every(c=>typeof c==='boolean')&&
+        Array.isArray(s.records)&&s.records.every(r=>Number.isInteger(r.i)&&metrics[r.i]&&validValues(r.i,r.v)&&typeof r.time==='string'&&/^(示例|\d\d:\d\d)$/.test(r.time)&&[0,2].includes(r.role))&&metrics.every((_,i)=>s.records.some(r=>r.i===i))&&
+        Array.isArray(s.orders)&&s.orders.every(o=>Number.isInteger(o.i)&&services[o.i]&&Number.isInteger(o.slot)&&services[o.i][3][o.slot]&&typeof o.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.date)&&[0,1,2,3].includes(o.phase)))return s;
+    }catch{}
+    return initial();
+  }
+  let state=restore(),role=0,timer;
+  const save=()=>{try{sessionStorage.setItem(key,JSON.stringify(state))}catch{}};
+  function note(message){
+    clearTimeout(timer);
+    $('careTip').textContent=message;
+    $('careTip').hidden=false;
+    timer=setTimeout(()=>$('careTip').hidden=true,2600);
+  }
+  const options = values=>values.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('');
+  const dlg=$('careDialog');
+  let action=null;
+  function openBox(title,fields,submit,callback){
+    $('dlgTitle').textContent=title;
+    $('dlgFields').innerHTML=fields;
+    $('submitCare').textContent=submit;
+    $('careError').hidden=true;
+    action=callback;
+    dlg.showModal();
+    dlg.scrollTop=0;
+  }
+  $('dlgClose').onclick=$('cancelCare').onclick=()=>dlg.close();
+  $('careForm').onsubmit=e=>{
+    e.preventDefault();
+    if(!dlg.open||!action)return;
+    const err=action();
+    if(err){$('careError').textContent=err;$('careError').hidden=false;return}
+    action=null;dlg.close();
+  };
+  function health(){
+    $('careValues').innerHTML=metrics.map(([name,unit,tone],i)=>{
+      const r=state.records.find(r=>r.i===i);
+      return '<div class="tile '+tone+'"><div class="metricTop">'+icon(i)+name+'</div><div class="metricVal"><b>'+r.v.join('/')+'</b><small>'+unit+'</small></div><div class="metricTime">'+(r.time==='示例'?'示例数据':'今天 '+r.time)+'</div></div>';
+    }).join('');
+    $('healthHistory').innerHTML=state.records.map(r=>'<div class="historyLine"><b>'+metrics[r.i][0]+'　'+r.v.join('/')+'</b> '+metrics[r.i][1]+'<div class="subtle">'+(r.time==='示例'?'示例数据':'今天 '+r.time+' · '+names[r.role]+'录入')+'</div></div>').join('');
+  }
+  $('addHealth').onclick=()=>{
+    if(role===1)return;
+    openBox('录入健康数据','<p class="note">请使用虚构数值。数据由你手动填写，安心牌不会自动测量。</p><label>记录项目<select id="measure">'+options(metrics.map(m=>m[0]))+'</select></label><div id="readings"></div>','保存记录',()=>{
+      const i=Number($('measure').value);
+      const v=Array.from($('readings').querySelectorAll('input'),field=>field.valueAsNumber);
+      if(!validValues(i,v))return i===0?'请检查血压数值，高压应大于低压。':'请检查数值格式。';
+      state.records.unshift({i,v,time:clock(),role});save();health();note(metrics[i][0]+'记录已更新');
+    });
+    function fields(){
+      const i=Number($('measure').value), m=metrics[i];
+      $('careError').hidden=true;
+      $('readings').innerHTML=m[3].map((v,j)=>'<label>'+(i===0?['高压（收缩压）','低压（舒张压）'][j]:m[0])+' · '+m[1]+'<input required type="number" inputmode="'+(i===2?'decimal':'numeric')+'" step="'+(i===2?'0.1':'1')+'" min="'+(i===3?0:i===2?0.1:1)+'" max="'+(i===3?999999:999)+'" placeholder="例如 '+v+'"></label>').join('');
+    }
+    $('measure').onchange=fields;fields();
+  };
+  function planProgress(){
+    const count=state.checks.filter(Boolean).length;
+    $('taskCount').textContent='已完成 '+count+' / '+plan.length;
+    $('taskBar').max=plan.length;$('taskBar').value=count;
+  }
+  function tasks(){
+    $('checkList').innerHTML=plan.map(([t,name],i)=>'<label class="taskRow"><input type="checkbox" data-task="'+i+'" '+(state.checks[i]?'checked':'')+'><time>'+t+'</time><span>'+name+'</span></label>').join('');
+    planProgress();
+  }
+  $('checkList').onchange=e=>{
+    if(!e.target.matches('input[data-task]')||role===1)return;
+    state.checks[Number(e.target.dataset.task)]=e.target.checked;save();planProgress();
+    if(state.checks.every(Boolean))note('今天的照护计划已全部完成');
+  };
+  function book(i){
+    if(role!==0)return;
+    const [name,,about,fee,slots]=services[i];
+    const dates=Array.from({length:7},(_,k)=>day(k+1));
+    openBox('预约'+name,'<div class="note">'+about+'<p class="subtle">演示价格　'+fee+'</p></div><label>服务日期<select id="visitDay">'+options(dates.map((d,j)=>d+(j===0?'（明天）':'')))+'</select></label><label>服务时段<select id="visitSlot">'+options(slots)+'</select></label><p class="subtle">仅模拟预约，不会实际派单或收费。</p>','提交模拟预约',()=>{
+      const date=dates[Number($('visitDay').value)],slot=Number($('visitSlot').value);
+      if(!date||!slots[slot]||date<=day())return '请重新选择服务日期和时段。';
+      if(state.orders.some(o=>o.i===i&&o.date===date&&o.slot===slot&&o.phase!==3))return '该时段已预约此服务，请更换日期或时段。';
+      state.orders.unshift({i,date,slot,phase:0});save();orders();
+      note('模拟预约已提交，等待社区受理');
+      requestAnimationFrame(focusOrders);
+    });
+  }
+  function focusOrders(){
+    $('orderPanel').focus({preventScroll:true});
+    $('orderPanel').scrollIntoView({block:'start'});
+  }
+  function orders(){
+    const list=state.orders;
+    $('orderTitle').textContent=['我的预约','社区服务受理','照护服务任务'][role];
+    const active=list.filter(o=>o.phase===(role===2?1:0)).length;
+    if(!list.length&&role!==0){
+      $('orderCount').textContent='0 笔待处理';
+      $('orders').innerHTML='<div class="emptyOrders"><strong>暂无待处理的预约</strong><p>家属先选择一项服务，社区受理并分派后，照护人员就能查看并完成任务。</p><button type="button" class="careAction" data-order="0" data-op="start">切换至家属预约</button></div>';
+      return;
+    }
+    $('orderCount').textContent=role===0?list.length+' 笔':active+' 笔待处理';
+    $('orders').innerHTML=list.length?list.map((o,k)=>{
+      const [name,,,slots]=services[o.i];
+      const button=(act,label,primary=false)=>'<button type="button" data-order="'+k+'" data-op="'+act+'" class="'+(primary?'careAction':'')+'">'+label+'</button>';
+      let ops='';
+      if(o.phase===0)ops=role===1?button('assign','受理并分派',true):button('community','切换至社区受理',true);
+      if(o.phase===0&&role===0)ops+=button('cancel','取消预约');
+      if(o.phase===1)ops=role===2?button('finish','模拟完成服务',true):button('worker','切换至照护人员',true);
+      if(o.phase===2&&role!==0)ops=button('family','返回家属查看');
+      const line=['家属已提交，等待社区受理。','社区已受理并分派，等待照护人员完成。','家属提交 → 社区分派 → 照护人员已完成','家属已取消本次预约。'][o.phase];
+      return '<article class="orderCard"><div class="orderHead"><strong>'+name+'</strong><span class="stage s'+o.phase+'">'+phases[o.phase]+'</span></div><div class="subtle">'+dayName(o.date)+'　'+slots[o.slot]+' · 模拟</div><div class="subtle">'+line+'</div>'+(ops?'<div class="orderOps">'+ops+'</div>':'')+'</article>';
+    }).join(''):'<p class="subtle">还没有预约。选择上方服务，试着提交一笔模拟预约。</p>';
+  }
+  $('orders').onclick=e=>{
+    const btn=e.target.closest('button[data-order]');if(!btn)return;
+    const op=btn.dataset.op,o=state.orders[Number(btn.dataset.order)];
+    if(op==='start'){switchRole(0);$('servicePanel').scrollIntoView({block:'start'});$('serviceGrid').querySelector('button').focus({preventScroll:true});return}
+    if(!o)return;
+    if(['family','worker','community'].includes(op)){
+      switchRole({family:0,worker:2,community:1}[op]);focusOrders();return;
+    }
+    if(op==='assign'&&role===1&&o.phase===0)o.phase=1;
+    else if(op==='finish'&&role===2&&o.phase===1)o.phase=2;
+    else if(op==='cancel'&&role===0&&o.phase===0){
+      openBox('取消预约','确定取消这笔'+services[o.i][0]+'的模拟预约吗？','确定取消',()=>{
+        o.phase=3;save();orders();note('已取消预约');requestAnimationFrame(focusOrders);
+      });return;
+    }else return;
+    save();orders();note(o.phase===1?'已分派给照护人员':'服务已完成，家属可查看结果');
+    $('orderPanel').focus({preventScroll:true});
+  };
+  const roles=host.querySelectorAll('[data-role]');
+  function switchRole(next){
+    $('careTip').hidden=true;
+    role=next;
+    roles.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===role)));
+    $('roleHint').textContent=hints[role];
+    $('carePanels').prepend(role===0?$('healthPanel'):$('orderPanel'));
+    $('servicePanel').hidden=role!==0;
+    $('healthPanel').hidden=$('taskPanel').hidden=role===1;
+    if(role===0)$('servicePanel').after($('orderPanel'));
+    $('history').open=false;
+    orders();
+  }
+  roles.forEach((b,i)=>b.onclick=()=>switchRole(i));
+  $('serviceGrid').innerHTML=services.map(([name,tone],i)=>'<button type="button" class="tile '+tone+'" data-service="'+i+'">'+icon(i+4)+name+'</button>').join('');
+  $('serviceGrid').onclick=e=>{
+    const b=e.target.closest('button[data-service]');if(b)book(Number(b.dataset.service));
+  };
+  function refreshDemo(){
+    $('careDate').textContent=new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'});
+    health();tasks();switchRole(0);
+  }
+  $('resetCare').onclick=()=>{
+    openBox('重置演示数据','将清空本次模拟预约和手动记录，恢复示例数值与打卡进度。','确认重置',()=>{
+      state=initial();save();refreshDemo();note('已恢复演示初始状态');
+      requestAnimationFrame(()=>$('careTab').scrollIntoView({block:'start'}));
+    });
+  };
+  $('careName').textContent=PROFILE.name;
+  $('careAge').textContent=PROFILE.age;
+  $('careId').textContent=PROFILE.id;
+  refreshDemo();
+  function rollDay(){
+    if(state.date!==day()){
+      if(dlg.open)dlg.close();
+      state=initial();save();refreshDemo();
+      if(!host.hidden)note('新的一天，已恢复演示初始状态');
+    }
+  }
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)rollDay()});
+  window.addEventListener('pageshow',rollDay);
+  setInterval(rollDay,60000);
+  function route(){
+    if(dlg.open)dlg.close();
+    const care=location.hash==='#services';
+    tab(care?'care':'help');
+    if(!care)resizePreview();
+  }
+  $('careTab').onclick=()=>{if(location.hash!=='#services')location.hash='#services';route()};
+  $('helpTab').onclick=()=>{if(location.hash==='#services')location.hash='#help-home';route()};
+  window.addEventListener('hashchange',route);
+  if(location.hash==='#services')route();
 })();
 </script></body></html>
