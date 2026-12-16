@@ -21,7 +21,7 @@ h1{font-size:30px;margin:3px 0}
 .loc .fine{font-size:.84rem;line-height:1.55;color:#486258}
 .loc>.fine,.loc #locActions{text-align:center}
 .loc .quiet{background:none;border:0;min-height:46px;padding:9px 4px;font-size:.95rem;color:#186145;font-weight:650;text-decoration:underline;text-underline-offset:4px}
-.loc .btn{min-height:54px;text-align:center}
+.loc .btn{text-align:center}
 .loc button:disabled{opacity:.65;cursor:wait}
 #locStatus:not(:empty),#copyStatus:not(:empty){border-radius:10px;background:#eef6f0;color:#21573d;padding:10px 12px;font-size:.92rem;margin:6px 0 10px}
 #locStatus.caution:not(:empty){background:#fff3de;color:#744712}
@@ -33,7 +33,7 @@ h1{font-size:30px;margin:3px 0}
 .loc input:focus,.loc textarea:focus{outline:3px solid #eab34a;outline-offset:2px}
 .loc .locRow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;border-top:1px solid #deebe1;padding-top:4px;margin-top:10px}
 #smsFamily,#smsHelp{margin-top:10px}
-#shareLoc{display:block;margin:auto}
+#shareLoc{margin-bottom:10px}
 #clearLoc{color:#525f57}
 @media(max-width:360px){main{padding-inline:10px}.card{padding:14px}.brand{gap:6px}.brand>span:last-child{display:none}}
 </style></head>
@@ -48,9 +48,9 @@ h1{font-size:30px;margin:3px 0}
     <svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>
     分享当前位置
   </h2>
-  <p>请在老人身边并征得同意后使用。只获取这部手机当下的位置，确认后再发给家属。</p>
+  <p>请在老人身边并征得同意后使用。点击后先预览这部手机的位置，确认后再发送。</p>
   <div id="locActions">
-    <button type="button" class="btn outline" id="locate">获取本机位置</button>
+    <button type="button" class="btn solid" id="locate">发送位置给家属</button>
     <button type="button" class="quiet" id="manual">手动填写地点</button>
   </div>
   <div id="locStatus" role="status" aria-live="polite"></div>
@@ -70,8 +70,8 @@ h1{font-size:30px;margin:3px 0}
       <p class="fine" id="smsHelp">先复制内容，再打开短信，粘贴后自行发送。短信会显示你的号码。</p>
       <button type="button" id="copyLoc" class="btn solid">复制位置信息</button>
       <div id="copyStatus" role="status"></div>
-      <a id="smsFamily" class="btn outline" hidden>打开家属短信</a>
-      <button id="shareLoc" class="quiet" hidden type="button">用其他应用分享</button>
+      <a id="smsFamily" class="btn solid" hidden>打开家属短信</a>
+      <button id="shareLoc" class="btn solid" hidden type="button">用其他应用分享</button>
       <div class="fine">只发给已确认的联系人。课堂演示请勿发送。</div>
     </section>
     <div class="locRow">
@@ -149,7 +149,7 @@ el("helpTab").onclick=()=>tab("help");el("careTab").onclick=()=>tab("care");el("
     $('fixBox').hidden = true;
     $('fixInfo').textContent = $('coords').textContent = '';
     $('locate').disabled = false;
-    $('locate').textContent = '获取本机位置';
+    $('locate').textContent = '发送位置给家属';
     $('manual').textContent = '手动填写地点';
     $('placeLabel').textContent = '填写附近的路口、门牌或店名';
     $('locActions').hidden = false;
