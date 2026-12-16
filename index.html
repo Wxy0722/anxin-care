@@ -37,7 +37,7 @@ h1{font-size:30px;margin:3px 0}
 #clearLoc{color:#525f57}
 @media(max-width:360px){main{padding-inline:10px}.card{padding:14px}.brand{gap:6px}.brand>span:last-child{display:none}}
 /* Keep controls stable while the reader enlarges the surrounding text. */
-html{scroll-padding-top:88px}
+html{scroll-padding-top:88px;overscroll-behavior-y:contain}
 #reader{position:sticky;top:0;z-index:2;padding:7px;margin:0 0 12px;border:1px solid #deb450;border-radius:18px;background:#fff4d4;box-shadow:0 3px 9px #63471214;color:#234839;line-height:1.2;max-height:76vh;overflow:auto}
 .readerBar,#sizes{display:grid;grid-template-columns:1fr 1.26fr 1fr;gap:6px}
 #reader button{min-width:0;min-height:48px;display:flex;gap:5px;align-items:center;justify-content:center;border:1px solid #8daa98;background:#fff;color:#154f39;font-size:18px;font-weight:750;border-radius:11px;padding:5px 2px;touch-action:manipulation}
@@ -315,7 +315,7 @@ html[data-wide] .dlgFoot{flex-direction:column;align-items:stretch}
   <div id="careTip" role="status" aria-live="polite" hidden></div>
   <dialog id="careDialog" aria-labelledby="dlgTitle">
     <div class="sectionTop"><h2 id="dlgTitle"></h2><button id="dlgClose" type="button" aria-label="关闭窗口">×</button></div>
-    <form id="careForm" autocomplete="off">
+    <form id="careForm" method="dialog" autocomplete="off">
       <div id="dlgFields"></div>
       <p id="careError" role="alert" hidden></p>
       <div class="dlgFoot">
@@ -343,8 +343,18 @@ PROFILE.tips.forEach(v=>{const d=document.createElement("div");d.className="row 
 for(const [id,phone,label] of [["family",PROFILE.familyPhone,"联系家属"],["community",PROFILE.communityPhone,"联系社区"]]){if(/^\+?[0-9\s-]{7,20}$/.test(phone)){const a=el(id);a.href="tel:"+phone.replace(/[^+\d]/g,"");a.className="btn "+(id==="family"?"solid":"outline");a.removeAttribute("aria-disabled");a.textContent="☎ "+label;}}
 if(PROFILE.familyPhone||PROFILE.communityPhone){el("simulate").hidden=true;el("phoneHint").textContent="拨号前请确认，课堂演示请勿拨出。";}
 el("simulate").onclick=()=>alert("这是课程演示：真实版本点击按钮可打开手机拨号界面，目前不发送信息或拨打电话。");
-function tab(show){el("help").hidden=show!=="help";el("care").hidden=show!=="care";el("helpTab").setAttribute("aria-selected",String(show==="help"));el("careTab").setAttribute("aria-selected",String(show==="care"));}
-el("helpTab").onclick=()=>{tab("help");resizePreview();};el("careTab").onclick=()=>tab("care");
+// Always start on public help. Tabs only change visibility, even on legacy #services links.
+function tab(show){
+  const care = show === "care";
+  if (el("care").hidden === !care) return;
+  el("help").hidden = care;
+  el("care").hidden = !care;
+  el("helpTab").setAttribute("aria-selected", String(!care));
+  el("careTab").setAttribute("aria-selected", String(care));
+  if (!care) resizePreview();
+}
+el("helpTab").onclick = () => tab("help");
+el("careTab").onclick = () => tab("care");
 function resizePreview() {
   const area = el('messageText');
   if(el('help').hidden || el('preview').hidden || !area.value) return;
@@ -394,7 +404,13 @@ function resizePreview() {
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape' && !panel.hidden) { setOpen(false); menu.focus(); }
   });
-  window.addEventListener('resize',resizePreview);
+  // Mobile toolbars and keyboards often resize only the viewport height.
+  let lastWidth = window.innerWidth;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
+    resizePreview();
+  });
   apply(index,false);
 })();
 
@@ -549,7 +565,6 @@ function resizePreview() {
     }
   };
   window.addEventListener('pagehide', reset);
-  window.addEventListener('pageshow', event => { if (event.persisted) reset(); });
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)valid();});
   reset();
 })();
@@ -742,7 +757,7 @@ function resizePreview() {
     $('history').open=false;
     orders();
   }
-  roles.forEach((b,i)=>b.onclick=()=>switchRole(i));
+  roles.forEach((b,i)=>b.onclick=()=>{ if (i!==role) switchRole(i); });
   $('serviceGrid').innerHTML=services.map(([name,tone],i)=>'<button type="button" class="tile '+tone+'" data-service="'+i+'">'+icon(i+4)+name+'</button>').join('');
   $('serviceGrid').onclick=e=>{
     const b=e.target.closest('button[data-service]');if(b)book(Number(b.dataset.service));
@@ -768,18 +783,16 @@ function resizePreview() {
       if(!host.hidden)note('新的一天，已恢复演示初始状态');
     }
   }
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)rollDay()});
-  window.addEventListener('pageshow',rollDay);
-  setInterval(rollDay,60000);
-  function route(){
-    if(dlg.open)dlg.close();
-    const care=location.hash==='#services';
-    tab(care?'care':'help');
-    if(!care)resizePreview();
-  }
-  $('careTab').onclick=()=>{if(location.hash!=='#services')location.hash='#services';route()};
-  $('helpTab').onclick=()=>{if(location.hash==='#services')location.hash='#help-home';route()};
-  window.addEventListener('hashchange',route);
-  if(location.hash==='#services')route();
+  // No polling or URL routing. Check the date only when care is used or resumed.
+  $('careTab').addEventListener('click',rollDay);
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden && !host.hidden) rollDay();
+  });
+  host.addEventListener('click',event=>{
+    if(state.date===day()) return;
+    event.preventDefault();
+    event.stopPropagation();
+    rollDay();
+  }, true);
 })();
 </script></body></html>
