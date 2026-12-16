@@ -186,9 +186,6 @@ body:has(#careDialog[open]){overflow:hidden}
   .metrics .tile{padding:9px}
   .metricVal b{font-size:1.21rem}
 }
-@media(max-width:425px){
-  #serviceGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,4.55rem),1fr))}
-}
 html[data-wide] :is(.metrics,#serviceGrid){grid-template-columns:1fr}
 html[data-wide] #serviceGrid button{flex-direction:row;min-height:64px}
 html[data-wide] .roleSwitch{grid-template-columns:1fr}
@@ -591,12 +588,10 @@ function resizePreview() {
   ];
   const plan = [['07:30','吃早餐'],['08:00','按医嘱服药'],['09:00','测量血压'],['11:30','吃午餐'],['15:00','户外活动'],['19:00','按医嘱服药']];
   const phases = ['待社区受理','待照护人员完成','已完成','已取消'];
-  const pad = n=>String(n).padStart(2,'0');
-  const day = (offset=0)=>{
-    const d=new Date(); d.setDate(d.getDate()+offset);
-    return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-  };
-  const clock = ()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+  // Use the same calendar for family, community and care workers.
+  const cnTime=()=>Date.now()+8*3600000;
+  const day = (offset=0)=>new Date(cnTime()+offset*86400000).toISOString().slice(0,10);
+  const clock = ()=>new Date(cnTime()).toISOString().slice(11,16);
   const dayName = d=>d===day()?'今天':d===day(1)?'明天':d.slice(5).replace('-','月')+'日';
   const initial = ()=>({
     date:day(), checks:plan.map((_,i)=>i<2),
@@ -609,7 +604,7 @@ function resizePreview() {
       const s=JSON.parse(sessionStorage.getItem(key));
       if(s&&s.date===day()&&Array.isArray(s.checks)&&s.checks.length===plan.length&&s.checks.every(c=>typeof c==='boolean')&&
         Array.isArray(s.records)&&s.records.every(r=>Number.isInteger(r.i)&&metrics[r.i]&&validValues(r.i,r.v)&&typeof r.time==='string'&&/^(示例|\d\d:\d\d)$/.test(r.time)&&[0,2].includes(r.role))&&metrics.every((_,i)=>s.records.some(r=>r.i===i))&&
-        Array.isArray(s.orders)&&s.orders.every(o=>Number.isInteger(o.i)&&services[o.i]&&Number.isInteger(o.slot)&&services[o.i][3][o.slot]&&typeof o.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.date)&&[0,1,2,3].includes(o.phase)))return s;
+        Array.isArray(s.orders)&&s.orders.every(o=>Number.isInteger(o.i)&&services[o.i]&&Number.isInteger(o.slot)&&services[o.i][4][o.slot]&&typeof o.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.date)&&[0,1,2,3].includes(o.phase)))return s;
     }catch{}
     return initial();
   }
@@ -705,7 +700,7 @@ function resizePreview() {
     }
     $('orderCount').textContent=role===0?list.length+' 笔':active+' 笔待处理';
     $('orders').innerHTML=list.length?list.map((o,k)=>{
-      const [name,,,slots]=services[o.i];
+      const [name,,,,slots]=services[o.i];
       const button=(act,label,primary=false)=>'<button type="button" data-order="'+k+'" data-op="'+act+'" class="'+(primary?'careAction':'')+'">'+label+'</button>';
       let ops='';
       if(o.phase===0)ops=role===1?button('assign','受理并分派',true):button('community','切换至社区受理',true);
@@ -753,7 +748,7 @@ function resizePreview() {
     const b=e.target.closest('button[data-service]');if(b)book(Number(b.dataset.service));
   };
   function refreshDemo(){
-    $('careDate').textContent=new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'});
+    $('careDate').textContent=new Date().toLocaleDateString('zh-CN',{timeZone:'Asia/Shanghai',month:'long',day:'numeric',weekday:'long'});
     health();tasks();switchRole(0);
   }
   $('resetCare').onclick=()=>{
