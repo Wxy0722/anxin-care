@@ -92,6 +92,15 @@ html[data-wide] .step{gap:9px}
 @media(max-width:340px){
   html[data-wide] .btn{font-size:1rem}
 }
+.emergency h2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:6px}
+.emergency h2 span{font-size:.82rem;font-weight:600;color:#486258}
+.emergency p{margin:0 0 14px;font-size:.88rem;line-height:1.55;color:#714119}
+.emergency .btn{color:#fff;border-color:transparent;gap:.42em}
+.emergency .police{background:#195398}
+.emergency .ambulance{background:#b32232}
+.emergency .btn svg{width:1.06em;height:1.06em;flex:none}
+.emergency .btn strong{font-size:1.22em;letter-spacing:.025em;line-height:1.2;white-space:nowrap}
+.emergency .btn:active{filter:brightness(.88)}
 </style></head>
 <body><main>
 <header class="bar"><div class="brand"><span class="mark">♥</span>安心牌 <span style="font-size:11px;color:#6e967c">ANXIN CARE</span></div><span class="pill">课程演示</span></header>
@@ -161,6 +170,12 @@ html[data-wide] .step{gap:9px}
 <div class="privacy">🔒 为保护隐私，公开页面不展示家庭住址、身份证号码、详细病史或其他敏感信息。</div>
 </section>
 <section id="care" hidden><article class="card"><h2>🤝 家庭 × 社区 × 养老机构</h2><p>安心牌面向老年人日常外出、走失求助及社区照护协作。老人只需佩戴，帮助者通过NFC或二维码打开此页面。</p><div class="grid"><div class="mini"><strong>👨‍👩‍👧 家属</strong><span class="fine">确认紧急联系方式</span></div><div class="mini"><strong>🏠 社区</strong><span class="fine">按约定提供协助</span></div><div class="mini"><strong>👩‍⚕️ 照护人员</strong><span class="fine">提供必要沟通提示</span></div><div class="mini"><strong>🪪 老人</strong><span class="fine">佩戴即可，无需操作</span></div></div></article><article class="card"><h2>🔁 服务响应流程</h2><p>发现老人需要帮助 → 扫码或NFC识别 → 联系家属/社区 → 现场协助 → 家属更新信息。</p><div class="privacy">经同意，帮助者可把手机的单次位置分享给家属。名牌本身没有定位功能，家属无法远程追踪老人。社区协助仅作流程展示。</div></article></section>
+<section class="card emergency" aria-labelledby="emergencyTitle">
+  <h2 id="emergencyTitle">紧急求助 <span>中国大陆</span></h2>
+  <p id="emergencyHint">仅在紧急情况下拨打，课堂演示请勿试拨。</p>
+  <a class="btn police" href="tel:110" aria-label="拨打 110 报警" aria-describedby="emergencyHint"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7 13 13 0 0 0 .7 2.8 2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4 13 13 0 0 0 2.8.7 2 2 0 0 1 1.7 2Z"/></svg><span>报警</span> <strong>110</strong></a>
+  <a class="btn ambulance" href="tel:120" aria-label="拨打 120 急救" aria-describedby="emergencyHint"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7 13 13 0 0 0 .7 2.8 2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4 13 13 0 0 0 2.8.7 2 2 0 0 1 1.7 2Z"/></svg><span>急救</span> <strong>120</strong></a>
+</section>
 <footer>安心牌 · 让每一份帮助及时发生<br>课程产品原型 · 老人身份资料为虚构示例</footer>
 </main>
 <script>
