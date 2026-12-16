@@ -2,18 +2,90 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#eef5f0"><meta name="description" content="安心牌：长者身份识别与紧急照护协助"><title>安心牌 · 长者紧急协助</title>
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#1d3c2e;background:#f3f8f4;font-size:17px;line-height:1.65}*{box-sizing:border-box}body{margin:0}main{max-width:520px;margin:0 auto;padding:18px 18px 70px}button,a{font:inherit}button{cursor:pointer}a{text-decoration:none}.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 17px}.brand{font-weight:850;font-size:22px;display:flex;align-items:center;gap:10px}.mark{background:#216b50;color:white;border-radius:12px;display:inline-grid;place-items:center;width:43px;height:43px}.pill{border-radius:99px;background:#fff0d2;color:#7d531b;padding:4px 9px;font-size:12px;font-weight:750}.hero{border:1px solid #d3e8d9;border-radius:26px;padding:27px 18px;background:linear-gradient(160deg,#e3f0e5,#fbfdfb);text-align:center}.portrait{background:white;border-radius:50%;width:84px;height:84px;margin:0 auto;display:grid;place-items:center;font-size:42px}.eyebrow{font-size:12px;color:#357257;letter-spacing:1.5px;font-weight:800;margin-top:10px}h1{font-size:34px;line-height:1.25;margin:8px 0}h2{font-size:21px;line-height:1.4;margin:0 0 14px}.muted{color:#577367;font-size:14px}.hero .statement{font-weight:850;font-size:22px;margin:16px 0 5px}.card{background:white;border:1px solid #dce9df;border-radius:20px;padding:22px;margin-top:16px;box-shadow:0 3px 14px #163b2609}.btn{min-height:58px;border-radius:13px;display:flex;align-items:center;justify-content:center;border:2px solid #216b50;font-size:19px;font-weight:800;width:100%;padding:9px;gap:8px}.btn+.btn{margin-top:11px}.solid{background:#216b50;color:#fff}.outline{background:white;color:#216b50}.disabled{border-color:#d5dfd9;background:#eef1ee;color:#77847c;cursor:not-allowed}.row{display:flex;gap:12px;align-items:flex-start}.tip{border-bottom:1px solid #edf1ee;padding:12px 0}.tip:last-child{border-bottom:0;padding-bottom:0}.check{color:#216b50;font-weight:900}.step{display:flex;gap:13px;margin:14px 0}.num{background:#e0f0e6;color:#1a6043;border-radius:50%;width:30px;min-width:30px;height:30px;display:grid;place-items:center;font-weight:800}.warn{background:#fff3de;color:#75511a;border-radius:12px;padding:13px;margin-top:15px;font-size:14px}.privacy{background:#eaf1eb;border-radius:13px;padding:13px;margin-top:16px;color:#486253;font-size:14px}.tabs{display:flex;gap:5px;background:#e7eee8;border-radius:14px;padding:5px;margin-bottom:15px}.tabs button{flex:1;border:0;background:transparent;border-radius:10px;padding:11px 4px;color:#4f6558;font-weight:750;font-size:14px}.tabs button[aria-selected=true]{background:#fff;color:#175840;box-shadow:0 2px 8px #193e2614}[hidden]{display:none!important}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini{border:1px solid #dce9df;border-radius:13px;padding:13px;background:#f8fbf9}.mini strong{display:block}.fine{font-size:13px;color:#597166}footer{text-align:center;font-size:12px;color:#71887b;padding:28px 0}.large{font-size:21px}.large h1{font-size:39px}.large .btn{font-size:22px}button:focus-visible,a:focus-visible{outline:3px solid #f2b94f;outline-offset:3px}
+/* Keep the two main actions in reach on small screens. */
+main{padding:8px 15px 48px}
+.bar{padding:8px 0 12px}
+.tabs{margin-bottom:12px}
+.hero{padding:17px 14px}
+.portrait{height:58px;width:58px;font-size:32px}
+.eyebrow{margin-top:6px}
+h1{font-size:30px;margin:3px 0}
+.hero .statement{margin:9px 0 2px;font-size:1.14rem}
+.card{margin-top:12px;padding:18px}
+#contact h2{font-size:1.05rem;margin-bottom:10px}
+#community[aria-disabled=true]{min-height:0;background:transparent;border:0;color:#5c7066;font-size:.87rem;font-weight:500;padding:0;margin-top:8px}
+#phoneHint{margin:6px 0 0;text-align:center}
+.loc{border-color:#bfdcca}
+.loc h2{display:flex;align-items:center;gap:7px;color:#19583e;margin-bottom:8px;font-size:1.24rem}
+.loc p{font-size:.95rem;margin:0 0 13px;line-height:1.58}
+.loc .fine{font-size:.84rem;line-height:1.55;color:#486258}
+.loc>.fine,.loc #locActions{text-align:center}
+.loc .quiet{background:none;border:0;min-height:46px;padding:9px 4px;font-size:.95rem;color:#186145;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.loc .btn{min-height:54px;text-align:center}
+.loc button:disabled{opacity:.65;cursor:wait}
+#locStatus:not(:empty),#copyStatus:not(:empty){border-radius:10px;background:#eef6f0;color:#21573d;padding:10px 12px;font-size:.92rem;margin:6px 0 10px}
+#locStatus.caution:not(:empty){background:#fff3de;color:#744712}
+#fixBox{margin-top:10px;border:1px solid #cce1d2;border-radius:12px;padding:13px;background:#f7fbf8}
+#coords{font-size:.89rem;font-variant-numeric:tabular-nums;color:#425b50}
+.loc label{font-weight:bold;display:block;margin:14px 0 6px}
+.loc input,.loc textarea{width:100%;font:inherit;font-size:max(16px,1rem);border:1px solid #87ad99;border-radius:10px;padding:10px;color:#193b2c;background:white;line-height:1.5}
+.loc textarea{overflow-wrap:anywhere;resize:vertical;background:#f8faf9;display:block}
+.loc input:focus,.loc textarea:focus{outline:3px solid #eab34a;outline-offset:2px}
+.loc .locRow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;border-top:1px solid #deebe1;padding-top:4px;margin-top:10px}
+#smsFamily,#smsHelp{margin-top:10px}
+#shareLoc{display:block;margin:auto}
+#clearLoc{color:#525f57}
+@media(max-width:360px){main{padding-inline:10px}.card{padding:14px}.brand{gap:6px}.brand>span:last-child{display:none}}
 </style></head>
 <body><main>
 <header class="bar"><div class="brand"><span class="mark">♥</span>安心牌 <span style="font-size:11px;color:#6e967c">ANXIN CARE</span></div><span class="pill">课程演示</span></header>
 <nav class="tabs" aria-label="功能页面"><button id="helpTab" aria-selected="true" aria-controls="help" type="button">公众求助</button><button id="careTab" aria-selected="false" aria-controls="care" type="button">照护协作介绍</button></nav>
 <section id="help">
 <div class="hero"><div class="portrait" aria-hidden="true">👴🏻</div><div class="eyebrow">长者安全守护 · <span id="cardId">AX-001</span></div><h1 id="personName">张建国</h1><div class="muted" id="personAge">78岁 · 虚构人物</div><p class="statement" id="message">您好，我可能需要您的帮助</p><div class="muted">请先确认周围安全，再协助联系家属</div></div>
-<article class="card"><h2>☎️ 快速联系</h2><a id="family" class="btn solid" href="tel:13524857595">☎ 联系家属</a><a id="community" class="btn disabled" aria-disabled="true">联系社区（演示未启用）</a><button id="simulate" class="btn outline" type="button" hidden>模拟联系流程</button><p id="phoneHint" class="fine">点击联系家属将打开手机拨号界面，是否拨出由您确认。</p></article>
+<article class="card" id="contact"><h2>☎️ 快速联系</h2><a id="family" class="btn solid" href="tel:13524857595">☎ 联系家属</a><a id="community" class="btn disabled" aria-disabled="true">联系社区（演示未启用）</a><button id="simulate" class="btn outline" type="button" hidden>模拟联系流程</button><p id="phoneHint" class="fine">点击联系家属将打开手机拨号界面，是否拨出由您确认。</p></article>
+<article class="card loc" aria-labelledby="locTitle">
+  <h2 id="locTitle">
+    <svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+    分享当前位置
+  </h2>
+  <p>请在老人身边并征得同意后使用。只获取这部手机当下的位置，确认后再发给家属。</p>
+  <div id="locActions">
+    <button type="button" class="btn outline" id="locate">获取本机位置</button>
+    <button type="button" class="quiet" id="manual">手动填写地点</button>
+  </div>
+  <div id="locStatus" role="status" aria-live="polite"></div>
+  <div id="locEditor" hidden>
+    <div id="fixBox" hidden>
+      <strong id="fixInfo"></strong>
+      <div id="coords"></div>
+      <button class="quiet" id="checkMap" type="button">在高德地图核对位置 ↗</button>
+      <div class="fine">打开地图时，坐标会提供给高德地图。</div>
+      <button class="quiet" id="omit" type="button">位置不准？改用文字描述</button>
+    </div>
+    <label for="landmark" id="placeLabel">附近地标</label>
+    <input id="landmark" maxlength="80" placeholder="例如，公园东门旁的公交站" autocomplete="off" spellcheck="false">
+    <section id="preview" hidden aria-label="待分享内容">
+      <label for="messageText">发送前请核对</label>
+      <textarea id="messageText" readonly autocomplete="off" spellcheck="false" rows="5"></textarea>
+      <p class="fine" id="smsHelp">先复制内容，再打开短信，粘贴后自行发送。短信会显示你的号码。</p>
+      <button type="button" id="copyLoc" class="btn solid">复制位置信息</button>
+      <div id="copyStatus" role="status"></div>
+      <a id="smsFamily" class="btn outline" hidden>打开家属短信</a>
+      <button id="shareLoc" class="quiet" hidden type="button">用其他应用分享</button>
+      <div class="fine">只发给已确认的联系人。课堂演示请勿发送。</div>
+    </section>
+    <div class="locRow">
+      <button class="quiet" type="button" id="retry">重新定位</button>
+      <button class="quiet" type="button" id="clearLoc">清除并取消</button>
+    </div>
+  </div>
+  <div class="fine">网页不持续跟踪，也不会自动发送位置。</div>
+</article>
 <article class="card"><h2>💚 照护沟通提示</h2><div id="tips"></div></article>
 <article class="card"><h2>🧭 如何帮助我</h2><div class="step"><span class="num">1</span><span>温和询问老人是否需要帮助，并确认周围环境安全。</span></div><div class="step"><span class="num">2</span><span>尝试联系家属；无法联系时，按约定联系社区工作人员。</span></div><div class="step"><span class="num">3</span><span>如老人受伤、意识不清或面临其他危险，及时联系当地急救或报警部门。</span></div><div class="warn">⚠ 中国大陆紧急医疗救助：120；报警求助：110。请勿强行带走老人。本网页不能代替急救服务。</div></article>
 <div class="privacy">🔒 为保护隐私，公开页面不展示家庭住址、身份证号码、详细病史或其他敏感信息。</div>
 </section>
-<section id="care" hidden><article class="card"><h2>🤝 家庭 × 社区 × 养老机构</h2><p>安心牌面向老年人日常外出、走失求助及社区照护协作。老人只需佩戴，帮助者通过NFC或二维码打开此页面。</p><div class="grid"><div class="mini"><strong>👨‍👩‍👧 家属</strong><span class="fine">确认紧急联系方式</span></div><div class="mini"><strong>🏠 社区</strong><span class="fine">按约定提供协助</span></div><div class="mini"><strong>👩‍⚕️ 照护人员</strong><span class="fine">提供必要沟通提示</span></div><div class="mini"><strong>🪪 老人</strong><span class="fine">佩戴即可，无需操作</span></div></div></article><article class="card"><h2>🔁 服务响应流程</h2><p>发现老人需要帮助 → 扫码或NFC识别 → 联系家属/社区 → 现场协助 → 家属更新信息。</p><div class="privacy">此页面是课程展示原型，不具备后台登录、健康档案保存、权限验证或定位功能。请勿上传真实的敏感个人信息。</div></article></section>
+<section id="care" hidden><article class="card"><h2>🤝 家庭 × 社区 × 养老机构</h2><p>安心牌面向老年人日常外出、走失求助及社区照护协作。老人只需佩戴，帮助者通过NFC或二维码打开此页面。</p><div class="grid"><div class="mini"><strong>👨‍👩‍👧 家属</strong><span class="fine">确认紧急联系方式</span></div><div class="mini"><strong>🏠 社区</strong><span class="fine">按约定提供协助</span></div><div class="mini"><strong>👩‍⚕️ 照护人员</strong><span class="fine">提供必要沟通提示</span></div><div class="mini"><strong>🪪 老人</strong><span class="fine">佩戴即可，无需操作</span></div></div></article><article class="card"><h2>🔁 服务响应流程</h2><p>发现老人需要帮助 → 扫码或NFC识别 → 联系家属/社区 → 现场协助 → 家属更新信息。</p><div class="privacy">经同意，帮助者可把手机的单次位置分享给家属。名牌本身没有定位功能，家属无法远程追踪老人。社区协助仅作流程展示。</div></article></section>
 <button id="zoom" class="btn outline" type="button" style="margin-top:16px">A+ 放大文字</button><footer>安心牌 · 让每一份帮助及时发生<br>课程产品原型 · 老人身份资料为虚构示例</footer>
 </main>
 <script>
@@ -24,8 +96,167 @@ const el=id=>document.getElementById(id);
 el("cardId").textContent=PROFILE.id;el("personName").textContent=PROFILE.name;el("personAge").textContent=PROFILE.age+" · 虚构演示人物";el("message").textContent=PROFILE.message;
 PROFILE.tips.forEach(v=>{const d=document.createElement("div");d.className="row tip";const c=document.createElement("span");c.className="check";c.textContent="✓";const t=document.createElement("span");t.textContent=v;d.append(c,t);el("tips").append(d)});
 for(const [id,phone,label] of [["family",PROFILE.familyPhone,"联系家属"],["community",PROFILE.communityPhone,"联系社区"]]){if(/^\+?[0-9\s-]{7,20}$/.test(phone)){const a=el(id);a.href="tel:"+phone.replace(/[^+\d]/g,"");a.className="btn "+(id==="family"?"solid":"outline");a.removeAttribute("aria-disabled");a.textContent="☎ "+label;}}
-if(PROFILE.familyPhone||PROFILE.communityPhone){el("simulate").hidden=true;el("phoneHint").textContent="点击联系按钮将打开手机拨号界面，是否拨出由您确认。";}
+if(PROFILE.familyPhone||PROFILE.communityPhone){el("simulate").hidden=true;el("phoneHint").textContent="拨号前请确认，课堂演示请勿拨出。";}
 el("simulate").onclick=()=>alert("这是课程演示：真实版本点击按钮可打开手机拨号界面，目前不发送信息或拨打电话。");
 function tab(show){el("help").hidden=show!=="help";el("care").hidden=show!=="care";el("helpTab").setAttribute("aria-selected",String(show==="help"));el("careTab").setAttribute("aria-selected",String(show==="care"));}
 el("helpTab").onclick=()=>tab("help");el("careTab").onclick=()=>tab("care");el("zoom").onclick=()=>{document.documentElement.classList.toggle("large");el("zoom").textContent=document.documentElement.classList.contains("large")?"A− 恢复字号":"A+ 放大文字";};
+</script>
+<script>
+// A single, voluntary fix. Never send coordinates on load or on permission grant.
+(() => {
+  const $ = id => document.getElementById(id);
+  const family = $('family').getAttribute('href') || '';
+  const hasSMS = /^tel:\+?\d{7,15}$/.test(family);
+  if (hasSMS) $('smsFamily').href = family.replace(/^tel:/,'sms:');
+  const maxAge = 10 * 60 * 1000;
+  const stamp = ms => {
+    const date = new Date(ms);
+    const pad = n => String(n).padStart(2,'0');
+    return (date.getMonth()+1)+'月'+date.getDate()+'日 '+pad(date.getHours())+':'+pad(date.getMinutes());
+  };
+  let fix, version = 0, contentVersion = 0, timeout, expiry;
+  const status = (message, warn=false) => {
+    $('locStatus').textContent = message;
+    $('locStatus').classList.toggle('caution',warn);
+  };
+  function refresh() {
+    contentVersion++;
+    $('copyStatus').textContent = '';
+    const place = $('landmark').value.trim();
+    const ready = Boolean(fix || place);
+    $('preview').hidden = !ready;
+    $('messageText').value = ready ? [
+      '您好，我在协助一位佩戴安心牌的老人。',
+      fix ? '本机定位（'+stamp(fix.time)+'，预计误差约'+fix.accuracy+'米）' : '手动填写的地点',
+      place, fix && fix.url
+    ].filter(Boolean).join('\n') : '';
+    $('smsFamily').hidden = !ready || !hasSMS;
+    $('smsHelp').textContent = hasSMS
+      ? '先复制内容，再打开短信，粘贴后自行发送。短信会显示你的号码。'
+      : '请复制位置信息，再发给已确认的家属。';
+    $('shareLoc').hidden = !ready || typeof navigator.share !== 'function';
+    if (ready) {
+      const area = $('messageText');
+      area.style.height = 'auto';
+      area.style.height = (area.scrollHeight+4)+'px';
+    }
+  }
+  function stop() {
+    version++;
+    clearTimeout(timeout);
+    clearTimeout(expiry);
+    fix = null;
+    $('fixBox').hidden = true;
+    $('fixInfo').textContent = $('coords').textContent = '';
+    $('locate').disabled = false;
+    $('locate').textContent = '获取本机位置';
+    $('manual').textContent = '手动填写地点';
+    $('placeLabel').textContent = '填写附近的路口、门牌或店名';
+    $('locActions').hidden = false;
+    $('locEditor').hidden = true;
+    refresh();
+  }
+  function reset() {
+    $('landmark').value = '';
+    stop();
+    status('');
+  }
+  function manual(message, warning) {
+    stop();
+    $('locActions').hidden = true;
+    $('locEditor').hidden = false;
+    status(message,warning);
+    refresh();
+  }
+  function valid() {
+    if (!fix || Date.now()-fix.time < maxAge) return true;
+    manual('定位已超过 10 分钟，旧坐标已清除。请重新定位或核对地标。',true);
+    return false;
+  }
+  function locate() {
+    stop();
+    if (!window.isSecureContext || !navigator.geolocation) {
+      manual('当前环境无法定位。请用手机浏览器打开原网页，或直接填写地点。',true);
+      return;
+    }
+    const token = version;
+    $('locate').disabled = true;
+    $('locate').textContent = '正在获取本机位置…';
+    $('manual').textContent = '取消定位，手动填写';
+    status('如有提示，请允许本次定位。');
+    const fail = error => {
+      if (token !== version) return;
+      const reasons = {1:'未获得定位权限。请允许浏览器使用位置，或手动填写地点。',2:'暂时无法确定位置。请重试或手动填写地点。',3:'定位超时。请重试或手动填写地点。'};
+      manual((reasons[error.code] || reasons[2]) + ' 微信内无法定位时，可用系统浏览器打开。',true);
+    };
+    timeout = setTimeout(()=>fail({code:3}),22000);
+    try {
+      navigator.geolocation.getCurrentPosition(position => {
+        if (token !== version) return;
+        const {latitude, longitude, accuracy} = position.coords;
+        const time = position.timestamp;
+        if (![latitude,longitude,accuracy,time].every(Number.isFinite) ||
+            Math.abs(latitude)>90 || Math.abs(longitude)>180 || accuracy<0 ||
+            Math.abs(Date.now()-time)>=maxAge) return fail({code:2});
+        clearTimeout(timeout);
+        const lat = latitude.toFixed(5), lon = longitude.toFixed(5);
+        fix = {time,accuracy:Math.max(1,Math.ceil(accuracy)),
+          url:'https://uri.amap.com/marker?position='+lon+','+lat+'&coordinate=wgs84&callnative=0'};
+        $('locActions').hidden = true;
+        $('locEditor').hidden = $('fixBox').hidden = false;
+        $('fixInfo').textContent = stamp(time)+' · 预计误差约 '+fix.accuracy+' 米';
+        $('coords').textContent = '纬度 '+lat+'　经度 '+lon;
+        $('placeLabel').textContent = '补充附近地标（选填）';
+        status(accuracy>100 ? '定位误差较大，请核对地图并补充地标，或改用文字描述。' :
+          '已获取这部手机的位置，尚未发送。',accuracy>100);
+        refresh();
+        expiry = setTimeout(valid,Math.max(1,maxAge-(Date.now()-time)+20));
+      },fail,{enableHighAccuracy:true,maximumAge:0,timeout:15000});
+    } catch { fail({code:2}); }
+  }
+  $('locate').onclick = $('retry').onclick = locate;
+  $('manual').onclick = $('omit').onclick = () => {
+    manual('仅分享填写的文字，不含坐标。',false);
+    $('landmark').focus();
+  };
+  $('landmark').oninput = refresh;
+  $('clearLoc').onclick = () => {reset(); $('locate').focus();};
+  $('checkMap').onclick = () => {
+    if (valid() && fix) window.open(fix.url,'_blank','noopener,noreferrer');
+  };
+  $('copyLoc').onclick = async () => {
+    if (!valid() || !$('messageText').value) return;
+    const token = contentVersion;
+    try {
+      await navigator.clipboard.writeText($('messageText').value);
+      if (token === contentVersion) $('copyStatus').textContent =
+        hasSMS ? '已复制。打开家属短信，长按输入框粘贴，核对后发送。' : '已复制，请粘贴到聊天窗口。';
+    } catch {
+      if (token !== contentVersion) return;
+      const area = $('messageText');
+      area.focus();
+      area.select();
+      area.setSelectionRange(0,area.value.length);
+      $('copyStatus').textContent = '请长按上方内容，选择全选并复制。';
+    }
+  };
+  $('smsFamily').onclick = event => {
+    if (!valid() || !$('messageText').value) event.preventDefault();
+    else $('copyStatus').textContent = '请在短信中粘贴并确认发送。如无法打开短信，请用系统浏览器重试。';
+  };
+  $('shareLoc').onclick = async () => {
+    if (!valid() || !$('messageText').value) return;
+    const token = contentVersion;
+    try {
+      await navigator.share({text:$('messageText').value});
+    } catch (error) {
+      if (token === contentVersion) $('copyStatus').textContent = error.name === 'AbortError'
+        ? '已取消分享。' : '暂时无法分享，请复制位置信息。';
+    }
+  };
+  window.addEventListener('pagehide', reset);
+  window.addEventListener('pageshow', event => { if (event.persisted) reset(); });
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)valid();});
+  reset();
+})();
 </script></body></html>
